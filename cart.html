@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart - Trebach Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <span><i class="fas fa-truck"></i> Free delivery on orders over $150</span>
+    <span><i class="fas fa-shield-alt"></i> Secure Payments</span>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">Tre<span>bach</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html" class="active">Cart</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon cart-link" title="Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <h1>Your Shopping Cart</h1>
+    <p>Review your items and proceed to checkout</p>
+  </div>
+
+  <section class="section">
+    <div class="cart-layout">
+      <!-- Cart Items -->
+      <div class="cart-items" id="cartItems">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary" id="orderSummary">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="summary-row"><span>Delivery</span><span id="delivery">$0.00</span></div>
+        <div class="summary-row total"><span>Total</span><span id="total">$0.00</span></div>
+        <button class="btn-primary full-width" id="checkoutBtn" onclick="proceedToCheckout()">
+          Proceed to Payment <i class="fas fa-lock"></i>
+        </button>
+        <a href="products.html" class="btn-ghost full-width" style="margin-top:10px;display:block;text-align:center;">Continue Shopping</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <h2>Checkout</h2>
+      <div class="checkout-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+234 000 000 0000" />
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea placeholder="Enter your full delivery address"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select>
+            <option>Card Payment</option>
+            <option>Mobile Money</option>
+            <option>Cash on Delivery</option>
+          </select>
+        </div>
+        <button class="btn-primary full-width" onclick="placeOrder()">Place Order <i class="fas fa-check"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>© 2025 Trebach Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="products-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="app.js"></script>
+  <script>
+    renderCart();
+
+    function proceedToCheckout() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        alert('Your cart is empty. Add some products first!');
+        return;
+      }
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('checkoutModal').classList.remove('active');
+    }
+
+    function placeOrder() {
+      clearCart();
+      closeModal();
+      document.getElementById('cartItems').innerHTML = `
+        <div class="order-success">
+          <i class="fas fa-check-circle"></i>
+          <h2>Order Placed!</h2>
+          <p>Thank you for shopping with Trebach Store. We'll contact you with delivery details shortly.</p>
+          <a href="products.html" class="btn-primary">Continue Shopping</a>
+        </div>`;
+      document.getElementById('orderSummary').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

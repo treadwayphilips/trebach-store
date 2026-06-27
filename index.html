@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Trebach Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span><i class="fas fa-truck"></i> Free delivery on orders over $150</span>
+    <span><i class="fas fa-shield-alt"></i> Secure Payments</span>
+    <span><i class="fas fa-headset"></i> 24/7 Support</span>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Tre<span>bach</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="products.html" class="nav-icon" title="Search"><i class="fas fa-search"></i></a>
+      <a href="cart.html" class="nav-icon cart-link" title="Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-eyebrow">New Arrivals 2025</span>
+      <h1>Shop Smart.<br/>Live Better.</h1>
+      <p>Gadgets, fashion & accessories — all in one place, delivered to your door.</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+        <a href="about.html" class="btn-ghost">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card floating">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" alt="Phones" />
+      </div>
+      <div class="hero-stat-pill top">
+        <i class="fas fa-star"></i> 4.9 Rating
+      </div>
+      <div class="hero-stat-pill bottom">
+        <i class="fas fa-box"></i> 500+ Products
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <a href="products.html" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
+    </div>
+    <div class="categories-grid">
+      <a href="products.html?cat=electronics" class="category-card">
+        <div class="cat-icon"><i class="fas fa-mobile-alt"></i></div>
+        <span>Electronics</span>
+      </a>
+      <a href="products.html?cat=fashion" class="category-card">
+        <div class="cat-icon"><i class="fas fa-tshirt"></i></div>
+        <span>Fashion</span>
+      </a>
+      <a href="products.html?cat=homeliving" class="category-card">
+        <div class="cat-icon"><i class="fas fa-couch"></i></div>
+        <span>Home & Living</span>
+      </a>
+      <a href="products.html?cat=accessories" class="category-card">
+        <div class="cat-icon"><i class="fas fa-headphones"></i></div>
+        <span>Accessories</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section bg-light">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <a href="products.html" class="see-all">View All <i class="fas fa-chevron-right"></i></a>
+    </div>
+    <div class="products-grid" id="featuredProducts"></div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="promo-banner">
+    <div class="promo-content">
+      <span class="promo-label">Limited Time Deal</span>
+      <h2>Up to 40% Off<br/>on Electronics</h2>
+      <p>Don't miss out — deals end Sunday.</p>
+      <a href="products.html" class="btn-primary">Grab the Deal <i class="fas fa-bolt"></i></a>
+    </div>
+    <div class="promo-img">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=80" alt="MacBook Deal" />
+    </div>
+  </section>
+
+  <!-- TRUST BADGES -->
+  <section class="section">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <i class="fas fa-truck-fast"></i>
+        <h4>Fast Delivery</h4>
+        <p>Same-day delivery in Abuja & Lagos</p>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-shield-halved"></i>
+        <h4>Secure Payments</h4>
+        <p>SSL-encrypted checkout</p>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-rotate-left"></i>
+        <h4>Easy Returns</h4>
+        <p>30-day hassle-free return policy</p>
+      </div>
+      <div class="trust-item">
+        <i class="fas fa-headset"></i>
+        <h4>24/7 Support</h4>
+        <p>We're always here to help</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo white">Tre<span>bach</span></a>
+        <p>Your one-stop online store for gadgets, fashion, and accessories across Africa.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="about.html">About Us</a>
+      </div>
+      <div class="footer-links">
+        <h5>Support</h5>
+        <a href="#">Help Center</a>
+        <a href="#">Track Order</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-newsletter">
+        <h5>Stay Updated</h5>
+        <p>Get deals & new arrivals in your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address" />
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Trebach Store. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="products-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="app.js"></script>
+  <script>
+    renderFeaturedProducts();
+  </script>
+</body>
+</html>

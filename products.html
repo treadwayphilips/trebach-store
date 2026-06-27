@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products - Trebach Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <span><i class="fas fa-truck"></i> Free delivery on orders over $150</span>
+    <span><i class="fas fa-shield-alt"></i> Secure Payments</span>
+    <span><i class="fas fa-headset"></i> 24/7 Support</span>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">Tre<span>bach</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-icon cart-link" title="Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <div class="page-hero">
+    <h1>Our Products</h1>
+    <p>Electronics, Fashion & Accessories — all at great prices</p>
+  </div>
+
+  <!-- FILTERS + PRODUCTS -->
+  <section class="section">
+    <div class="shop-layout">
+      <!-- Sidebar Filters -->
+      <aside class="filters-sidebar">
+        <h3>Filter by</h3>
+        <div class="filter-group">
+          <h4>Category</h4>
+          <label><input type="radio" name="cat" value="all" checked /> All Products</label>
+          <label><input type="radio" name="cat" value="electronics" /> Electronics</label>
+          <label><input type="radio" name="cat" value="fashion" /> Fashion</label>
+          <label><input type="radio" name="cat" value="accessories" /> Accessories</label>
+        </div>
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <label><input type="radio" name="price" value="all" checked /> All Prices</label>
+          <label><input type="radio" name="price" value="0-300" /> Under $300</label>
+          <label><input type="radio" name="price" value="300-700" /> $300 – $700</label>
+          <label><input type="radio" name="price" value="700-9999" /> $700+</label>
+        </div>
+        <button class="btn-primary full-width" id="applyFilters">Apply Filters</button>
+      </aside>
+
+      <!-- Products Grid -->
+      <div class="products-section">
+        <div class="products-toolbar">
+          <span id="productCount">Loading...</span>
+          <select id="sortSelect">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A–Z</option>
+          </select>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>© 2025 Trebach Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="products-data.js"></script>
+  <script src="cart.js"></script>
+  <script src="app.js"></script>
+  <script>
+    renderAllProducts();
+  </script>
+</body>
+</html>
